@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amal Body</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FAF6F1; --blush: #E8C4B0; --rose: #C97B63;
+      --deep: #7B3F2E; --mocha: #3D2018; --sand: #F0E6DA; --soft: #F5EDE4;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { min-height: 100vh; background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(--mocha); overflow-x: hidden; }
+    .hero { position: relative; padding: 60px 24px 40px; text-align: center; background: linear-gradient(160deg, #F5EDE4 0%, #EDD5C3 50%, #E2C0AA 100%); overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(201,123,99,0.18) 0%, transparent 70%); }
+    .hero::after { content: ''; position: absolute; bottom: -40px; left: -40px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(232,196,176,0.3) 0%, transparent 70%); }
+    .sparkle { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: var(--rose); margin-bottom: 12px; font-weight: 500; opacity: 0.9; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 9vw, 56px); font-weight: 300; line-height: 1.1; color: var(--mocha); margin-bottom: 8px; }
+    .hero-title em { font-style: italic; color: var(--rose); }
+    .hero-sub { font-size: 13px; color: var(--deep); opacity: 0.7; letter-spacing: 1px; margin-bottom: 28px; }
+    .stats-row { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+    .stat-pill { background: rgba(255,255,255,0.55); border: 1px solid rgba(201,123,99,0.25); backdrop-filter: blur(8px); border-radius: 40px; padding: 8px 18px; font-size: 12px; font-weight: 500; color: var(--deep); }
+    .stat-pill span { color: var(--rose); font-weight: 600; margin-right: 4px; }
+    .week-nav { display: flex; gap: 8px; padding: 20px 16px 0; overflow-x: auto; scrollbar-width: none; justify-content: center; flex-wrap: wrap; }
+    .week-nav::-webkit-scrollbar { display: none; }
+    .day-btn { flex-shrink: 0; padding: 10px 18px; border-radius: 50px; border: 1.5px solid var(--blush); background: transparent; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: var(--deep); cursor: pointer; transition: all 0.25s ease; }
+    .day-btn:hover { border-color: var(--rose); color: var(--rose); }
+    .day-btn.active { background: var(--rose); border-color: var(--rose); color: white; box-shadow: 0 4px 16px rgba(201,123,99,0.35); }
+    .day-btn.rest { background: var(--sand); border-color: var(--sand); color: var(--deep); opacity: 0.7; }
+    .content { padding: 24px 16px 60px; max-width: 560px; margin: 0 auto; }
+    .day-header { margin-bottom: 20px; animation: fadeUp 0.4s ease both; }
+    .day-tag { display: inline-block; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--rose); font-weight: 600; margin-bottom: 6px; }
+    .day-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 400; color: var(--mocha); line-height: 1.15; }
+    .day-title em { font-style: italic; color: var(--rose); }
+    .day-desc { font-size: 13px; color: var(--deep); opacity: 0.65; margin-top: 6px; line-height: 1.5; }
+    .warmup-card { background: var(--sand); border-radius: 16px; padding: 16px 20px; margin-bottom: 16px; border: 1px solid rgba(201,123,99,0.15); animation: fadeUp 0.4s 0.05s ease both; }
+    .warmup-title { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--rose); font-weight: 600; margin-bottom: 10px; }
+    .warmup-items { display: flex; flex-wrap: wrap; gap: 6px; }
+    .warmup-item { background: white; border-radius: 8px; padding: 5px 10px; font-size: 12px; color: var(--deep); border: 1px solid rgba(201,123,99,0.2); }
+    .exercises-list { display: flex; flex-direction: column; gap: 12px; }
+    .ex-card { background: white; border-radius: 18px; padding: 18px 20px; border: 1px solid rgba(232,196,176,0.5); display: flex; align-items: flex-start; gap: 14px; cursor: pointer; transition: all 0.2s ease; animation: fadeUp 0.4s ease both; box-shadow: 0 2px 12px rgba(61,32,24,0.04); }
+    .ex-card:hover { border-color: var(--rose); box-shadow: 0 4px 20px rgba(201,123,99,0.14); transform: translateY(-1px); }
+    .ex-card.done { background: linear-gradient(135deg, #FAF0EB, #F5E8DF); border-color: var(--rose); }
+    .ex-num { width: 36px; height: 36px; border-radius: 50%; background: var(--soft); border: 1.5px solid var(--blush); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600; color: var(--rose); flex-shrink: 0; transition: all 0.2s; user-select: none; }
+    .ex-card.done .ex-num { background: var(--rose); border-color: var(--rose); color: white; }
+    .ex-body { flex: 1; }
+    .ex-name { font-size: 15px; font-weight: 500; color: var(--mocha); margin-bottom: 3px; }
+    .ex-name-ar { font-size: 12px; color: var(--rose); opacity: 0.8; margin-bottom: 6px; }
+    .ex-sets { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ex-badge { background: var(--soft); border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 500; color: var(--deep); border: 1px solid rgba(201,123,99,0.18); }
+    .ex-tip { font-size: 11px; color: var(--rose); opacity: 0.75; margin-top: 6px; font-style: italic; }
+    .progress-section { margin-top: 28px; animation: fadeUp 0.4s 0.1s ease both; }
+    .prog-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--deep); margin-bottom: 8px; font-weight: 500; }
+    .prog-bar { height: 6px; background: var(--sand); border-radius: 10px; overflow: hidden; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--blush), var(--rose)); border-radius: 10px; transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .rest-screen { text-align: center; padding: 60px 20px; animation: fadeUp 0.4s ease both; }
+    .rest-emoji { font-size: 64px; margin-bottom: 20px; display: block; }
+    .rest-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--mocha); margin-bottom: 10px; }
+    .rest-text { font-size: 14px; color: var(--deep); opacity: 0.65; line-height: 1.6; max-width: 280px; margin: 0 auto; }
+    .tips-section { margin-top: 28px; background: linear-gradient(135deg, #EDD5C3, #E2C0AA); border-radius: 20px; padding: 20px; animation: fadeUp 0.4s 0.15s ease both; }
+    .tips-title { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--deep); font-weight: 600; margin-bottom: 12px; opacity: 0.8; }
+    .tip-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 12.5px; color: var(--mocha); line-height: 1.5; }
+    .tip-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--rose); flex-shrink: 0; margin-top: 6px; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="sparkle">✦ Your Fitness Journey ✦</div>
+    <h1 class="hero-title">Amal<br /><em>Body</em></h1>
+    <p class="hero-sub">Home · No Equipment · 4 Days a Week</p>
+    <div class="stats-row">
+      <div class="stat-pill"><span>151</span>cm</div>
+      <div class="stat-pill"><span>55</span>kg</div>
+      <div class="stat-pill"><span>🍑</span>Glutes Focus</div>
+      <div class="stat-pill"><span>⏱</span>45–55 min</div>
+    </div>
+  </div>
+  <div class="week-nav" id="weekNav"></div>
+  <div class="content" id="content"></div>
+  <script>
+    const days = [
+      { id: 1, label: "Day 1", rest: false, focus: "Glutes & Hamstrings", focusTitle: "Glutes & Booty 🍑", desc: "Full focus on glutes from every angle — this is the most important day of the program", warmup: ["5 min walk", "Hip circles", "Leg swings", "Glute activation"], exercises: [
+        { name: "Hip Thrust", sub: "Couch hip thrust", sets: "4", reps: "20", tip: "Squeeze your glutes hard at the top and hold for 2 seconds" },
+        { name: "Glute Bridge", sub: "Standard glute bridge", sets: "3", reps: "25", tip: "Keep a slow controlled tempo on the way down" },
+        { name: "Donkey Kicks", sub: "On all fours", sets: "3", reps: "20 each side", tip: "Keep your back flat and leg at 90 degrees" },
+        { name: "Fire Hydrants", sub: "Knee out to the side", sets: "3", reps: "20 each side", tip: "Slow and controlled throughout" },
+        { name: "Romanian Deadlift", sub: "Hinge forward", sets: "3", reps: "15", tip: "Feel the stretch in your hamstrings, keep back straight" },
+        { name: "Sumo Squat Pulse", sub: "Wide stance squat", sets: "3", reps: "30 pulses", tip: "Feet wide, toes out — stay low the whole time!" }
+      ]},
+      { id: 2, label: "Day 2", rest: false, focus: "Waist & Core", focusTitle: "Slim Waist & Core 🔥", desc: "Cinch the waist and strengthen your core to bring out that hourglass figure", warmup: ["Cat-Cow stretch", "Spine rotation", "Deep breathing x10"], exercises: [
+        { name: "Dead Bug", sub: "Core stability move", sets: "3", reps: "12 each side", tip: "Keep your lower back pressed into the floor the whole time" },
+        { name: "Russian Twists", sub: "Seated rotation", sets: "4", reps: "25 each side", tip: "Lift your feet off the ground to make it harder" },
+        { name: "Side Plank", sub: "Lateral hold", sets: "3", reps: "40 sec each side", tip: "Body in a straight line from head to feet" },
+        { name: "Bicycle Crunches", sub: "Alternating crunch", sets: "3", reps: "20 each side", tip: "Slow and controlled — really squeeze your obliques" },
+        { name: "Hollow Body Hold", sub: "Full core hold", sets: "3", reps: "35 seconds", tip: "Hardest move — lower back must stay glued to the floor" },
+        { name: "Hip Dip Plank", sub: "Forearm plank dips", sets: "3", reps: "15 each side", tip: "On your forearms, gently dip your hip toward the floor" }
+      ]},
+      { id: 3, label: "Day 3", rest: false, focus: "Legs & Glutes Sculpt", focusTitle: "Sculpt Legs & Glutes ✨", desc: "Different exercises for the same muscles — variety is the secret to growth", warmup: ["Squat hold 30 sec", "Lunge stretch", "Hip flexor stretch"], exercises: [
+        { name: "Bulgarian Split Squat", sub: "Rear foot elevated squat", sets: "3", reps: "12 each leg", tip: "Back foot on the couch, lower down to the floor" },
+        { name: "Curtsy Lunge", sub: "Cross-back lunge", sets: "3", reps: "15 each side", tip: "Step your back leg diagonally behind the front one" },
+        { name: "Single Leg Glute Bridge", sub: "One-leg bridge", sets: "3", reps: "15 each leg", tip: "Push through one heel and focus on the squeeze" },
+        { name: "Squat to Kickback", sub: "Squat + rear kick", sets: "3", reps: "15 each leg", tip: "Squat down, then drive one leg back as you rise" },
+        { name: "Side Steps Squat", sub: "Lateral squat walk", sets: "3", reps: "20 each side", tip: "Stay in squat position the entire time!" },
+        { name: "Reverse Lunge", sub: "Step back lunge", sets: "3", reps: "12 each leg", tip: "Front knee stays behind your toes" }
+      ]},
+      { id: 4, label: "Rest", rest: true },
+      { id: 5, label: "Day 4", rest: false, focus: "Full Body Sculpt", focusTitle: "Full Body Sculpt 💫", desc: "Full body day — brings everything together in one powerful session", warmup: ["Jumping jacks 1 min", "Arm circles", "Dynamic stretches"], exercises: [
+        { name: "Jump Squat", sub: "Explosive squat", sets: "3", reps: "15", tip: "Land softly on your toes, thighs parallel to the floor" },
+        { name: "Push Up (Modified)", sub: "Knee push up", sets: "3", reps: "12", tip: "Chest touches the floor, control the way down" },
+        { name: "Mountain Climbers", sub: "Running plank", sets: "3", reps: "30 seconds", tip: "Go fast! Keep your back straight and hips level" },
+        { name: "Superman Hold", sub: "Back extension hold", sets: "3", reps: "12 + 3 sec hold", tip: "Lift arms and legs together and hold at the top" },
+        { name: "Plank", sub: "Front hold", sets: "3", reps: "45 seconds", tip: "Core tight, body in one straight line" },
+        { name: "Glute Bridge Pulses", sub: "Pulse at the top", sets: "3", reps: "30 pulses", tip: "End strong — push up as hard as you can each rep!" }
+      ]},
+      { id: 6, label: "Rest", rest: true },
+      { id: 7, label: "Rest", rest: true }
+    ];
+    let activeDay = 0;
+    const doneMap = {};
+    function exKey(d, i) { return `${d}-${i}`; }
+    function getDoneCount(id, total) { let c = 0; for (let i = 0; i < total; i++) { if (doneMap[exKey(id, i)]) c++; } return c; }
+    function renderNav() {
+      document.getElementById('weekNav').innerHTML = days.map((d, i) =>
+        `<button class="day-btn ${i === activeDay ? 'active' : ''} ${d.rest ? 'rest' : ''}" onclick="selectDay(${i})">${d.rest ? '✿ Rest' : d.label}</button>`
+      ).join('');
+    }
+    function renderContent() {
+      const content = document.getElementById('content');
+      const day = days[activeDay];
+      if (day.rest) {
+        content.innerHTML = `<div class="rest-screen"><span class="rest-emoji">🌸</span><h2 class="rest-title">Rest Day</h2><p class="rest-text">Rest is part of the program — not a weakness!<br/>Muscles grow during rest, not during training.<br/>Feel free to go for a walk or do some light stretching.</p></div>`;
+        return;
+      }
+      const doneCount = getDoneCount(day.id, day.exercises.length);
+      const pct = Math.round((doneCount / day.exercises.length) * 100);
+      content.innerHTML = `
+        <div class="day-header"><div class="day-tag">✦ ${day.focus}</div><h2 class="day-title">${day.focusTitle}</h2><p class="day-desc">${day.desc}</p></div>
+        <div class="warmup-card"><div class="warmup-title">🔥 Warm Up — 5–7 minutes</div><div class="warmup-items">${day.warmup.map(w => `<span class="warmup-item">${w}</span>`).join('')}</div></div>
+        <div class="exercises-list">${day.exercises.map((ex, i) => {
+          const isDone = doneMap[exKey(day.id, i)];
+          return `<div class="ex-card ${isDone ? 'done' : ''}" style="animation-delay:${i*0.06}s" onclick="toggleDone(${day.id},${i})">
+            <div class="ex-num">${isDone ? '✓' : i+1}</div>
+            <div class="ex-body">
+              <div class="ex-name">${ex.name}</div><div class="ex-name-ar">${ex.sub}</div>
+              <div class="ex-sets"><span class="ex-badge">🔁 ${ex.sets} sets</span><span class="ex-badge">⚡ ${ex.reps}</span><span class="ex-badge">⏱ 60s rest</span></div>
+              <div class="ex-tip">💡 ${ex.tip}</div>
+            </div></div>`;
+        }).join('')}</div>
+        <div class="progress-section"><div class="prog-label"><span>Progress</span><span>${doneCount} / ${day.exercises.length} exercises</span></div><div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div></div>
+        <div class="tips-section"><div class="tips-title">✦ Important Tips</div>${["Drink 2–2.5 liters of water daily","Protein is essential for growth — eggs, chicken, greek yogurt","Sleep 7–8 hours = bigger, stronger muscles","Consistency is the key — stay committed for 8 weeks and watch the difference"].map(t => `<div class="tip-item"><div class="tip-dot"></div><span>${t}</span></div>`).join('')}</div>`;
+    }
+    function selectDay(i) { activeDay = i; renderNav(); renderContent(); }
+    function toggleDone(id, i) { const k = exKey(id, i); doneMap[k] = !doneMap[k]; renderContent(); }
+    renderNav(); renderContent();
+  </script>
+</body>
+</html>
